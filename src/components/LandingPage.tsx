@@ -5,7 +5,30 @@ import Image from "next/image";
 import { Mail, Sparkles, RefreshCw, Terminal, Heart, X, Check } from "lucide-react";
 import NeuralNetworkBackground from "./NeuralNetworkBackground";
 
+import { SiGmail } from "react-icons/si";
+
 /* ── SVG Icons ───────────────────────────────────────────── */
+
+const GmailIcon = (props: React.SVGProps<SVGSVGElement>) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    width={props.width || 14}
+    height={props.height || 14}
+    {...props}
+  >
+    <path d="M3 6L12 13L21 6" />
+    <rect x="3" y="5" width="18" height="14" rx="2" ry="2" />
+    <path d="M3 19L9 12" />
+    <path d="M21 19L15 12" />
+  </svg>
+);
+
+
 const LinkedInIcon = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
     strokeLinecap="round" strokeLinejoin="round" width={props.width || 14} height={props.height || 14} {...props}>
@@ -51,17 +74,21 @@ const terminalLogsTemplate = [
 
 const founders = [
   {
+    image: "/sidd.jpeg",
     initials: "SY", name: "Siddharth Yadav", title: "Founder & Lead Engineer",
     bio: "Directing strategic technical architectures, model scaling, and foundational multi-agent protocols.",
     linkedin: "https://www.linkedin.com/in/siddharth-yadav-1b3b8a328/",
     github:   "https://github.com/SIDX9726",
+    gmail:"siddharthyad03@gmail.com",
     grad:     "linear-gradient(135deg, #4c1d95, #312e81)",
   },
   {
+    image: "/Him.png",
     initials: "HD", name: "Himanshu Dhiman", title: "Co-Founder & Product Head",
     bio: "Leading product lifecycle designs, interactive user experiences, and client integrations.",
     linkedin: "https://www.linkedin.com/in/himanshu-dhiman-b30611321",
     github:   "https://github.com/ddd047/",
+    gmail:"himanshu.hry26@gmail.com",
     grad:     "linear-gradient(135deg, #1e1b4b, #4c1d95)",
   },
 ];
@@ -209,7 +236,7 @@ export default function LandingPage() {
             }}
           >
             <Sparkles size={11} className="animate-pulse text-violet-400" />
-            Live Environment
+            
           </div>
 
           {/* Revolving logo — Y-axis flip on scroll */}
@@ -243,7 +270,7 @@ export default function LandingPage() {
             style={{ opacity: heroOpacity, transition: "opacity 0.05s linear" }}>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-tight max-w-3xl"
               style={{ background: "linear-gradient(135deg,#ffffff 0%,#e9d5ff 50%,#a855f7 100%)", WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent" }}>
-              solving Indian problems<br />
+              Solving Indian Problems<br />
               <span style={{ color:"#c084fc", WebkitTextFillColor:"#c084fc" }}>at a time..</span>
             </h1>
             <p className="text-violet-400/70 mt-6 text-xs font-mono uppercase tracking-[0.3em] animate-pulse">
@@ -267,7 +294,7 @@ export default function LandingPage() {
             <div className="text-center mb-20">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono mb-5 border"
                 style={{ background:"rgba(109,40,217,0.12)", borderColor:"rgba(139,92,246,0.3)", color:"#a78bfa" }}>
-                INTERACTIVE SANDBOXES
+    
               </div>
               <h2 className="text-4xl md:text-6xl font-black tracking-tight"
                 style={{ background:"linear-gradient(135deg,#ffffff 0%,#c4b5fd 60%,#8b5cf6 100%)", WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent" }}>
@@ -280,11 +307,11 @@ export default function LandingPage() {
               {/* ── NCR-BHK Swiper ── */}
               <ProductCard>
                 <div className="flex items-center gap-3 mb-3">
-                  <Pill>Project A</Pill>
+                  <Pill>Product  A</Pill>
                   <h3 className="text-2xl font-black text-white">NCR-BHK</h3>
                 </div>
                 <p className="text-sm text-neutral-400 leading-relaxed mb-7">
-                  Next-Gen Smart Rental Ecosystem — search PGs, list flats, and match with verified clean roommates across NCR.
+                  Next-Gen Smart Rental OS — search PGs, list flats, and match with verified clean roommates across NCR.
                 </p>
 
                 <div className="relative flex flex-col items-center justify-center flex-1 min-h-[400px] rounded-2xl overflow-hidden p-6"
@@ -367,11 +394,11 @@ export default function LandingPage() {
               {/* ── NOVA Terminal ── */}
               <ProductCard>
                 <div className="flex items-center gap-3 mb-3">
-                  <Pill>Project B</Pill>
+                  <Pill>Product B</Pill>
                   <h3 className="text-2xl font-black text-white">Project NOVA</h3>
                 </div>
                 <p className="text-sm text-neutral-400 leading-relaxed mb-7">
-                  B2B Multi-Agent AI Procurement platform — automates dense RFP processing (SAIL, GAIL, BHEL) and optimizes bid creation.
+                  Bussiness OS for Indian Enterprises — multi-agent RFP parsing, auditing, and bid proposal generation.
                 </p>
 
                 <div className="relative flex flex-col flex-1 min-h-[400px] rounded-2xl overflow-hidden font-mono text-xs"
@@ -493,12 +520,28 @@ export default function LandingPage() {
                   </div>
 
                   {/* Avatar */}
-                  <div className="w-24 h-24 rounded-2xl mb-5 flex items-center justify-center relative overflow-hidden"
-                    style={{ background:person.grad, border:"1px solid rgba(139,92,246,0.45)", boxShadow:"0 8px 32px rgba(109,40,217,0.35)" }}>
-                    <span className="text-3xl font-black" style={{ color:"rgba(196,181,253,0.9)" }}>{person.initials}</span>
-                    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                      style={{ background:"linear-gradient(135deg,rgba(167,139,250,0.28) 0%,transparent 60%)" }} />
-                  </div>
+                  <div
+  className="w-24 h-24 rounded-2xl mb-5 relative overflow-hidden"
+  style={{
+    border: "1px solid rgba(139,92,246,0.45)",
+    boxShadow: "0 8px 32px rgba(109,40,217,0.35)",
+  }}
+>
+  <Image
+    src={person.image}
+    alt={person.name}
+    fill
+    className="object-cover"
+  />
+
+  <div
+    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+    style={{
+      background:
+        "linear-gradient(135deg,rgba(167,139,250,0.28) 0%,transparent 60%)"
+    }}
+  />
+</div>
 
                   <h3 className="text-xl font-black text-white mb-1 group-hover:text-violet-200 transition-colors">{person.name}</h3>
                   <p className="text-xs font-semibold mb-4" style={{ color:"#a78bfa" }}>{person.title}</p>
@@ -508,7 +551,7 @@ export default function LandingPage() {
                     {[
                       { href:person.linkedin, icon:<LinkedInIcon />, label:"LinkedIn" },
                       { href:person.github,   icon:<GitHubIcon   />, label:"GitHub"   },
-                      { href:"mailto:contact@sidhiai.in", icon:<Mail size={14}/>, label:"Email" },
+                      { href:`https://mail.google.com/mail/?view=cm&fs=1&to=${person.gmail}`,icon:<GmailIcon />, label:"Gmail" },
                     ].map(({ href, icon, label }) => (
                       <a key={label} href={href}
                         target={href.startsWith("http") ? "_blank" : undefined}
@@ -550,7 +593,7 @@ export default function LandingPage() {
                   © {new Date().getFullYear()} SIDHI AI. All rights reserved.
                 </p>
                 <p className="text-[10px] font-mono mt-0.5" style={{ color:"rgba(139,92,246,0.55)" }}>
-                  solving Indian problems at a time..
+                  Solving Indian Problems At A Time..
                 </p>
               </div>
             </div>
@@ -566,7 +609,7 @@ export default function LandingPage() {
               {[
                 { href:"#products",                  label:"Products" },
                 { href:"#team",                      label:"Team"     },
-                { href:"mailto:contact@sidhiai.in",  label:"Support"  },
+                { href:"https://mail.google.com/mail/?view=cm&fs=1&to=${person.email}",  label:"Support"  },
               ].map(({ href, label }) => (
                 <a key={label} href={href} className="text-xs" style={{ color:"#4b5563" }}
                   onMouseEnter={e => (e.currentTarget.style.color = "#8b5cf6")}
